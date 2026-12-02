@@ -1,7 +1,11 @@
 set -g fish_greeting ""
 if status is-login
     set TTY1 (tty)
-    [ "$TTY1" = /dev/tty1 ] && exec sway &>~/.Wsession.errors
+    if string match --quiet "$TTY1" "/dev/tty1"
+        set -gx QT_FONT_DPI 144
+        exec sway &>~/.Wsession.errors
+    end
+    # [ "$TTY1" = /dev/tty1 ] && exec sway &>~/.Wsession.errors
 end
 
 function fish_user_key_bindings

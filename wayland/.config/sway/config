@@ -65,7 +65,8 @@ exec --no-startup-id systemd-run --user --unit=pkg_updates --on-calendar=hourly 
 exec --no-startup-id systemd-run --user --unit=low_battery --on-calendar='*-*-* *:00,05,10,15,20,25,30,35,40,45,50,55:00' ~/.local/bin/low_battery_warning.sh
 # update scratchpad when (re)starting sway
 exec_always /usr/bin/swaymsg -r -t get_tree | jq -r 'recurse(.nodes[]) | first(select(.name == "__i3_scratch") | .floating_nodes | length)' > ~/.config/i3status/scratchpad
-
+# Auto brightness feature is so damn broken on Dell monitors.
+# exec $HOME/.local/bin/track-brightness.sh
 # TODO remove. moved to user systemd file
 # check mail every 15 min
 #exec --no-startup-id systemd-run --user --unit=check-mail --on-calendar='*-*-* *:00,15,30,45:00' ~/.local/bin/mailsync.sh
